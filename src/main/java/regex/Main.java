@@ -57,6 +57,8 @@ public class Main {
      * @return a list containing the email addresses in the string.
      */
     public static List<String> extractEmails(String str) {
+        List<String> emptyString = new ArrayList<>();
+        if (str == null || str.isEmpty()) {return emptyString;}
         final Pattern pattern = Pattern.compile("[\\w.+-]+@(mail\\.utoronto\\.ca|utoronto\\.ca)");
         final Matcher matcher = pattern.matcher(str);
         final List<String> result = new ArrayList<>();
